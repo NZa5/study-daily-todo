@@ -46,3 +46,19 @@ test('uses an empty list when saved JSON is corrupted', () => {
 
   assert.deepEqual(new TaskStore(storage).getTasks(), []);
 });
+
+test('toggles, filters, and deletes a task', () => {
+  const store = new TaskStore(createMemoryStorage());
+  const studyTask = store.addTask({ title: '写作业', category: 'study' });
+  store.addTask({ title: '倒垃圾', category: 'daily' });
+
+  store.toggleTask(studyTask.id);
+
+  assert.equal(store.getTasks('completed')[0].id, studyTask.id);
+  assert.equal(store.getTasks('daily').length, 1);
+  assert.equal(store.getTasks('active').length, 1);
+
+  store.deleteTask(studyTask.id);
+
+  assert.equal(store.getTasks().length, 1);
+});

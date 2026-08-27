@@ -45,6 +45,22 @@ export class TaskStore {
     return { ...task };
   }
 
+  toggleTask(id) {
+    this.tasks = this.tasks.map((task) => {
+      if (task.id !== id) {
+        return task;
+      }
+
+      return { ...task, completed: !task.completed };
+    });
+    this.#save();
+  }
+
+  deleteTask(id) {
+    this.tasks = this.tasks.filter((task) => task.id !== id);
+    this.#save();
+  }
+
   #load() {
     try {
       const rawTasks = this.storage.getItem(TASK_STORAGE_KEY);
