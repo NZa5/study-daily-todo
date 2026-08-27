@@ -18,7 +18,7 @@ export class TaskStore {
     this.tasks = this.#load();
   }
 
-  getTasks(filter = 'all') {
+  getTasks(filter = 'all', searchTerm = '') {
     const matches = {
       all: () => true,
       active: (task) => !task.completed,
@@ -26,8 +26,21 @@ export class TaskStore {
       study: (task) => task.category === 'study',
       daily: (task) => task.category === 'daily'
     }[filter] ?? (() => true);
+    const query = String(searchTerm ?? '').trim().toLocaleLowerCase();
 
-    return this.tasks.filter(matches).map((task) => ({ ...task }));
+    return this.tasks
+      .filter(matches)
+      .filter((task) => task.title.toLocaleLowerCase().includes(query))
+      .map((task) => ({ ...task }));
+  }
+
+  getStats() {
+    const total = this.tasks.length;
+    const completed = this.tasks.filter((task) => task.completed).length;
+    const active = total - completed;
+    const completionRate = total === 0 ? 0 : Math.round((completed / total) * 100);
+
+    return { total, active, completed, completionRate };
   }
 
   addTask({ title, category, priority = 'medium', dueDate = '' }) {

@@ -114,3 +114,39 @@ test('rejects unsupported priorities and invalid date strings', () => {
     /截止日期格式/
   );
 });
+
+test('combines title search with category and status filters', () => {
+  const store = new TaskStore(createMemoryStorage());
+  const englishTask = store.addTask({ title: 'Learn JavaScript', category: 'study' });
+  store.addTask({ title: '购买 JavaScript 书籍', category: 'daily' });
+  store.addTask({ title: '复习英语', category: 'study' });
+  store.toggleTask(englishTask.id);
+
+  assert.equal(store.getTasks('all', 'javascript').length, 2);
+  assert.equal(store.getTasks('study', 'JAVASCRIPT').length, 1);
+  assert.equal(store.getTasks('completed', 'learn').length, 1);
+  assert.equal(store.getTasks('daily', '英语').length, 0);
+});
+
+test('calculates task statistics from all tasks', () => {
+  const store = new TaskStore(createMemoryStorage());
+  const completedTask = store.addTask({ title: '写作业', category: 'study' });
+  store.addTask({ title: '倒垃圾', category: 'daily' });
+  store.toggleTask(completedTask.id);
+
+  assert.deepEqual(store.getStats(), {
+    total: 2,
+    active: 1,
+    completed: 1,
+    completionRate: 50
+  });
+});
+
+test('uses a zero completion rate for an empty list', () => {
+  assert.deepEqual(new TaskStore(createMemoryStorage()).getStats(), {
+    total: 0,
+    active: 0,
+    completed: 0,
+    completionRate: 0
+  });
+});
