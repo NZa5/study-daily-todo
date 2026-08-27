@@ -39,26 +39,24 @@ export class TaskStore {
       createdAt: new Date().toISOString()
     };
 
-    this.tasks = [task, ...this.tasks];
-    this.#save();
+    this.#replaceTasks([task, ...this.tasks]);
 
     return { ...task };
   }
 
   toggleTask(id) {
-    this.tasks = this.tasks.map((task) => {
+    const nextTasks = this.tasks.map((task) => {
       if (task.id !== id) {
         return task;
       }
 
       return { ...task, completed: !task.completed };
     });
-    this.#save();
+    this.#replaceTasks(nextTasks);
   }
 
   deleteTask(id) {
-    this.tasks = this.tasks.filter((task) => task.id !== id);
-    this.#save();
+    this.#replaceTasks(this.tasks.filter((task) => task.id !== id));
   }
 
   #load() {
@@ -72,7 +70,13 @@ export class TaskStore {
     }
   }
 
-  #save() {
-    this.storage.setItem(TASK_STORAGE_KEY, JSON.stringify(this.tasks));
+  #replaceTasks(nextTasks) {
+    try {
+      this.storage.setItem(TASK_STORAGE_KEY, JSON.stringify(nextTasks));
+    } catch {
+      throw new Error('任务未保存，请检查浏览器设置');
+    }
+
+    this.tasks = nextTasks;
   }
 }

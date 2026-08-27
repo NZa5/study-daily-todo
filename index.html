@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="一个用于管理学习与日常任务的待办清单。">
+    <title>学习与日常待办清单</title>
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <main class="todo-app">
+      <section class="app-card" aria-labelledby="page-title">
+        <header class="app-header">
+          <div class="app-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M8 4.75h8A3.25 3.25 0 0 1 19.25 8v8A3.25 3.25 0 0 1 16 19.25H8A3.25 3.25 0 0 1 4.75 16V8A3.25 3.25 0 0 1 8 4.75Z" stroke="currentColor" stroke-width="1.8"/><path d="m8.4 12.1 2.1 2.1 5.1-5.15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>
+          </div>
+          <div>
+            <p class="eyebrow">TODAY, AT YOUR PACE</p>
+            <h1 id="page-title">我的待办清单</h1>
+            <p class="subtitle">把学习目标和生活小事，逐一完成。</p>
+          </div>
+        </header>
+
+        <form id="task-form" class="task-form" novalidate>
+          <label class="field field-title" for="task-title">
+            <span>任务名称</span>
+            <input id="task-title" name="title" type="text" maxlength="80" placeholder="例如：完成 JavaScript 第一课" autocomplete="off" required>
+          </label>
+          <label class="field field-category" for="task-category">
+            <span>类别</span>
+            <select id="task-category" name="category">
+              <option value="study">学习</option>
+              <option value="daily">日常</option>
+            </select>
+          </label>
+          <button class="add-button" type="submit">添加任务</button>
+          <p id="form-message" class="form-message" aria-live="polite"></p>
+        </form>
+
+        <div class="task-toolbar">
+          <h2>任务列表</h2>
+          <nav class="filter-list" aria-label="任务筛选">
+            <button type="button" data-filter="all" aria-pressed="true">全部</button>
+            <button type="button" data-filter="active" aria-pressed="false">未完成</button>
+            <button type="button" data-filter="completed" aria-pressed="false">已完成</button>
+            <button type="button" data-filter="study" aria-pressed="false">学习</button>
+            <button type="button" data-filter="daily" aria-pressed="false">日常</button>
+          </nav>
+        </div>
+
+        <ul id="task-list" class="task-list" aria-live="polite"></ul>
+
+        <footer class="app-footer">
+          <span class="privacy-dot" aria-hidden="true"></span>
+          任务只保存在当前浏览器中
+        </footer>
+      </section>
+    </main>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
