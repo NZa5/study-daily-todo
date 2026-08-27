@@ -55,4 +55,6 @@ docs/screenshots/       项目预览图片
 
 ## 发布到 GitHub Pages
 
-完成 GitHub 上传后，在仓库中进入 **Settings → Pages**，选择 **Deploy from a branch**，然后选择 **main** 分支和 **/(root)** 文件夹。GitHub 生成链接后，把它补充到本节即可。
+在线演示：[打开学习与日常待办清单](https://nza5.github.io/study-daily-todo/)
+
+本项目通过 GitHub Pages 从 `main` 分支的 `/(root)` 文件夹发布。
