@@ -1,10 +1,62 @@
+export const TASK_STORAGE_KEY = 'study-daily-todo.tasks';
+
+const CATEGORIES = new Set(['study', 'daily']);
+
 export class TaskStore {
   constructor(storage) {
     this.storage = storage;
-    this.tasks = [];
+    this.tasks = this.#load();
   }
 
-  getTasks() {
-    return [];
+  getTasks(filter = 'all') {
+    const matches = {
+      all: () => true,
+      active: (task) => !task.completed,
+      completed: (task) => task.completed,
+      study: (task) => task.category === 'study',
+      daily: (task) => task.category === 'daily'
+    }[filter] ?? (() => true);
+
+    return this.tasks.filter(matches).map((task) => ({ ...task }));
+  }
+
+  addTask({ title, category }) {
+    const normalizedTitle = String(title ?? '').trim();
+
+    if (!normalizedTitle) {
+      throw new Error('任务名称不能为空');
+    }
+
+    if (!CATEGORIES.has(category)) {
+      throw new Error('任务类别不正确');
+    }
+
+    const task = {
+      id: crypto.randomUUID(),
+      title: normalizedTitle,
+      category,
+      completed: false,
+      createdAt: new Date().toISOString()
+    };
+
+    this.tasks = [task, ...this.tasks];
+    this.#save();
+
+    return { ...task };
+  }
+
+  #load() {
+    try {
+      const rawTasks = this.storage.getItem(TASK_STORAGE_KEY);
+      const tasks = rawTasks ? JSON.parse(rawTasks) : [];
+
+      return Array.isArray(tasks) ? tasks : [];
+    } catch {
+      return [];
+    }
+  }
+
+  #save() {
+    this.storage.setItem(TASK_STORAGE_KEY, JSON.stringify(this.tasks));
   }
 }
