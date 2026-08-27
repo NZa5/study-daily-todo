@@ -62,3 +62,55 @@ test('toggles, filters, and deletes a task', () => {
 
   assert.equal(store.getTasks().length, 1);
 });
+
+test('adds priority and an optional due date', () => {
+  const store = new TaskStore(createMemoryStorage());
+
+  const task = store.addTask({
+    title: '准备面试',
+    category: 'study',
+    priority: 'high',
+    dueDate: '2026-09-10'
+  });
+
+  assert.equal(task.priority, 'high');
+  assert.equal(task.dueDate, '2026-09-10');
+});
+
+test('defaults new tasks to medium priority and no due date', () => {
+  const store = new TaskStore(createMemoryStorage());
+  const task = store.addTask({ title: '散步', category: 'daily' });
+
+  assert.equal(task.priority, 'medium');
+  assert.equal(task.dueDate, '');
+});
+
+test('migrates tasks saved by the first version', () => {
+  const oldTask = {
+    id: 'old-1',
+    title: '复习英语',
+    category: 'study',
+    completed: false,
+    createdAt: '2026-08-27T08:00:00.000Z'
+  };
+  const store = new TaskStore(createMemoryStorage(JSON.stringify([oldTask])));
+
+  assert.deepEqual(store.getTasks()[0], {
+    ...oldTask,
+    priority: 'medium',
+    dueDate: ''
+  });
+});
+
+test('rejects unsupported priorities and invalid date strings', () => {
+  const store = new TaskStore(createMemoryStorage());
+
+  assert.throws(
+    () => store.addTask({ title: '买菜', category: 'daily', priority: 'urgent' }),
+    /任务优先级/
+  );
+  assert.throws(
+    () => store.addTask({ title: '买菜', category: 'daily', dueDate: '09-10-2026' }),
+    /截止日期格式/
+  );
+});

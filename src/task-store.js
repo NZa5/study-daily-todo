@@ -1,6 +1,16 @@
 export const TASK_STORAGE_KEY = 'study-daily-todo.tasks';
 
 const CATEGORIES = new Set(['study', 'daily']);
+const PRIORITIES = new Set(['low', 'medium', 'high']);
+const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+
+function normalizeTask(task) {
+  return {
+    ...task,
+    priority: PRIORITIES.has(task.priority) ? task.priority : 'medium',
+    dueDate: typeof task.dueDate === 'string' ? task.dueDate : ''
+  };
+}
 
 export class TaskStore {
   constructor(storage) {
@@ -20,8 +30,9 @@ export class TaskStore {
     return this.tasks.filter(matches).map((task) => ({ ...task }));
   }
 
-  addTask({ title, category }) {
+  addTask({ title, category, priority = 'medium', dueDate = '' }) {
     const normalizedTitle = String(title ?? '').trim();
+    const normalizedDueDate = String(dueDate ?? '').trim();
 
     if (!normalizedTitle) {
       throw new Error('任务名称不能为空');
@@ -31,10 +42,20 @@ export class TaskStore {
       throw new Error('任务类别不正确');
     }
 
+    if (!PRIORITIES.has(priority)) {
+      throw new Error('任务优先级不正确');
+    }
+
+    if (normalizedDueDate && !DATE_PATTERN.test(normalizedDueDate)) {
+      throw new Error('截止日期格式不正确');
+    }
+
     const task = {
       id: crypto.randomUUID(),
       title: normalizedTitle,
       category,
+      priority,
+      dueDate: normalizedDueDate,
       completed: false,
       createdAt: new Date().toISOString()
     };
@@ -64,7 +85,7 @@ export class TaskStore {
       const rawTasks = this.storage.getItem(TASK_STORAGE_KEY);
       const tasks = rawTasks ? JSON.parse(rawTasks) : [];
 
-      return Array.isArray(tasks) ? tasks : [];
+      return Array.isArray(tasks) ? tasks.map(normalizeTask) : [];
     } catch {
       return [];
     }
