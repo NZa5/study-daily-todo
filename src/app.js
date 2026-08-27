@@ -1,5 +1,6 @@
 import { TaskStore } from './task-store.js';
 
+const THEME_STORAGE_KEY = 'study-daily-todo.theme';
 const store = new TaskStore(window.localStorage);
 const form = document.querySelector('#task-form');
 const titleInput = document.querySelector('#task-title');
@@ -14,6 +15,8 @@ const totalStat = document.querySelector('#stat-total');
 const activeStat = document.querySelector('#stat-active');
 const completedStat = document.querySelector('#stat-completed');
 const rateStat = document.querySelector('#stat-rate');
+const themeToggle = document.querySelector('#theme-toggle');
+const themeLabel = themeToggle.querySelector('.theme-label');
 
 let currentFilter = 'all';
 
@@ -24,9 +27,25 @@ function createIcon(iconName) {
   return icon;
 }
 
-function showMessage(text = '') {
+function showMessage(text = '', markTitleInvalid = Boolean(text)) {
   message.textContent = text;
-  titleInput.setAttribute('aria-invalid', String(Boolean(text)));
+  titleInput.setAttribute('aria-invalid', String(markTitleInvalid));
+}
+
+function readTheme() {
+  try {
+    return window.localStorage.getItem(THEME_STORAGE_KEY) === 'dark' ? 'dark' : 'light';
+  } catch {
+    return 'light';
+  }
+}
+
+function applyTheme(theme) {
+  const isDark = theme === 'dark';
+  document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+  themeToggle.setAttribute('aria-pressed', String(isDark));
+  themeToggle.setAttribute('aria-label', isDark ? '切换到浅色模式' : '切换到深色模式');
+  themeLabel.textContent = isDark ? '浅色模式' : '深色模式';
 }
 
 function renderFilters() {
@@ -184,4 +203,17 @@ filterList.addEventListener('click', (event) => {
 
 searchInput.addEventListener('input', render);
 
+themeToggle.addEventListener('click', () => {
+  const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  applyTheme(nextTheme);
+
+  try {
+    window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+    showMessage();
+  } catch {
+    showMessage('主题已切换，但浏览器没有保存偏好。', false);
+  }
+});
+
+applyTheme(readTheme());
 render();
