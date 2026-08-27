@@ -1,0 +1,8 @@
+{
+  "name": "study-daily-todo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}
