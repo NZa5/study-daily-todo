@@ -33,12 +33,37 @@
               <option value="daily">日常</option>
             </select>
           </label>
+          <label class="field field-priority" for="task-priority">
+            <span>优先级</span>
+            <select id="task-priority" name="priority">
+              <option value="low">低</option>
+              <option value="medium" selected>中</option>
+              <option value="high">高</option>
+            </select>
+          </label>
+          <label class="field field-due-date" for="task-due-date">
+            <span>截止日期（可选）</span>
+            <input id="task-due-date" name="dueDate" type="date">
+          </label>
           <button class="add-button" type="submit">添加任务</button>
           <p id="form-message" class="form-message" aria-live="polite"></p>
         </form>
 
+        <section class="stats-grid" aria-label="任务统计">
+          <div class="stat-card"><span>总任务</span><strong id="stat-total">0</strong></div>
+          <div class="stat-card"><span>未完成</span><strong id="stat-active">0</strong></div>
+          <div class="stat-card"><span>已完成</span><strong id="stat-completed">0</strong></div>
+          <div class="stat-card"><span>完成率</span><strong id="stat-rate">0%</strong></div>
+        </section>
+
         <div class="task-toolbar">
-          <h2>任务列表</h2>
+          <div class="toolbar-heading">
+            <h2>任务列表</h2>
+            <label class="field search-field" for="task-search">
+              <span>搜索任务</span>
+              <input id="task-search" type="search" placeholder="输入标题关键词" autocomplete="off">
+            </label>
+          </div>
           <nav class="filter-list" aria-label="任务筛选">
             <button type="button" data-filter="all" aria-pressed="true">全部</button>
             <button type="button" data-filter="active" aria-pressed="false">未完成</button>
