@@ -1,5 +1,6 @@
 import { createTodoWidget } from './widgets/todo-widget.js';
 import { createNotesWidget } from './widgets/notes-widget.js';
+import { createLinksWidget } from './widgets/links-widget.js';
 
 function createPlaceholderWidget({ title, description, symbol }) {
   const widget = document.createElement('section');
@@ -39,15 +40,7 @@ export const WIDGET_REGISTRY = Object.freeze([
       symbol: 'T'
     })
   }),
-  Object.freeze({
-    id: 'links',
-    title: '快捷链接',
-    create: () => createPlaceholderWidget({
-      title: '快捷链接',
-      description: '集中保存每天都会打开的网站。',
-      symbol: 'L'
-    })
-  })
+  Object.freeze({ id: 'links', title: '快捷链接', create: createLinksWidget })
 ]);
 
 export function getWidgetDefinition(id) {
