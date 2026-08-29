@@ -1,45 +1,12 @@
 import { createTodoWidget } from './widgets/todo-widget.js';
 import { createNotesWidget } from './widgets/notes-widget.js';
 import { createLinksWidget } from './widgets/links-widget.js';
-
-function createPlaceholderWidget({ title, description, symbol }) {
-  const widget = document.createElement('section');
-  widget.setAttribute('aria-label', title);
-  widget.className = 'placeholder-widget';
-
-  const mark = document.createElement('div');
-  mark.className = 'placeholder-mark';
-  mark.setAttribute('aria-hidden', 'true');
-  mark.textContent = symbol;
-
-  const content = document.createElement('div');
-  const heading = document.createElement('h2');
-  heading.className = 'widget-title';
-  heading.textContent = title;
-  const text = document.createElement('p');
-  text.textContent = description;
-  const badge = document.createElement('span');
-  badge.className = 'coming-soon-badge';
-  badge.textContent = '即将开放';
-
-  content.append(heading, text, badge);
-  widget.append(mark, content);
-
-  return widget;
-}
+import { createTimerWidget } from './widgets/timer-widget.js';
 
 export const WIDGET_REGISTRY = Object.freeze([
   Object.freeze({ id: 'todo', title: '待办清单', create: createTodoWidget }),
   Object.freeze({ id: 'notes', title: '便签', create: createNotesWidget }),
-  Object.freeze({
-    id: 'timer',
-    title: '专注计时器',
-    create: () => createPlaceholderWidget({
-      title: '专注计时器',
-      description: '用专注与休息节奏完成重要事情。',
-      symbol: 'T'
-    })
-  }),
+  Object.freeze({ id: 'timer', title: '专注计时器', create: createTimerWidget }),
   Object.freeze({ id: 'links', title: '快捷链接', create: createLinksWidget })
 ]);
 
