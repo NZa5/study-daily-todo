@@ -1,4 +1,5 @@
 import { createTodoWidget } from './widgets/todo-widget.js';
+import { createNotesWidget } from './widgets/notes-widget.js';
 
 function createPlaceholderWidget({ title, description, symbol }) {
   const widget = document.createElement('section');
@@ -28,15 +29,7 @@ function createPlaceholderWidget({ title, description, symbol }) {
 
 export const WIDGET_REGISTRY = Object.freeze([
   Object.freeze({ id: 'todo', title: '待办清单', create: createTodoWidget }),
-  Object.freeze({
-    id: 'notes',
-    title: '便签',
-    create: () => createPlaceholderWidget({
-      title: '便签',
-      description: '随手记录灵感、重点和临时信息。',
-      symbol: 'N'
-    })
-  }),
+  Object.freeze({ id: 'notes', title: '便签', create: createNotesWidget }),
   Object.freeze({
     id: 'timer',
     title: '专注计时器',
