@@ -3,89 +3,52 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="一个用于管理学习与日常任务的待办清单。">
-    <title>学习与日常待办清单</title>
+    <meta name="description" content="一个可以自由组合常用工具的本地个人工作台。">
+    <title>我的工作台</title>
     <link rel="stylesheet" href="./style.css">
   </head>
   <body>
-    <main class="todo-app">
-      <section class="app-card" aria-labelledby="page-title">
-        <header class="app-header">
-          <div class="app-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none"><path d="M8 4.75h8A3.25 3.25 0 0 1 19.25 8v8A3.25 3.25 0 0 1 16 19.25H8A3.25 3.25 0 0 1 4.75 16V8A3.25 3.25 0 0 1 8 4.75Z" stroke="currentColor" stroke-width="1.8"/><path d="m8.4 12.1 2.1 2.1 5.1-5.15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>
-          </div>
-          <div class="header-copy">
-            <p class="eyebrow">TODAY, AT YOUR PACE</p>
-            <h1 id="page-title">我的待办清单</h1>
-            <p class="subtitle">把学习目标和生活小事，逐一完成。</p>
-          </div>
-          <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">
-            <svg class="theme-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <main class="workbench-shell">
+      <header class="workbench-header" aria-labelledby="page-title">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <rect x="4" y="4" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.8"/>
+            <rect x="14" y="4" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.8"/>
+            <rect x="4" y="14" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.8"/>
+            <rect x="14" y="14" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+        </div>
+
+        <div class="header-copy">
+          <p class="eyebrow">YOUR DAY, YOUR WAY</p>
+          <h1 id="page-title">我的工作台</h1>
+          <p class="subtitle">把常用工具放在一起，按自己的方式安排每一天。</p>
+        </div>
+
+        <div class="header-actions">
+          <time id="current-date" class="date-chip"></time>
+          <button id="theme-toggle" class="header-button" type="button" aria-pressed="false">
+            <svg class="button-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5A6.5 6.5 0 0 1 12 3.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
             </svg>
             <span class="theme-label">深色模式</span>
           </button>
-        </header>
-
-        <form id="task-form" class="task-form" novalidate>
-          <label class="field field-title" for="task-title">
-            <span>任务名称</span>
-            <input id="task-title" name="title" type="text" maxlength="80" placeholder="例如：完成 JavaScript 第一课" autocomplete="off" required>
-          </label>
-          <label class="field field-category" for="task-category">
-            <span>类别</span>
-            <select id="task-category" name="category">
-              <option value="study">学习</option>
-              <option value="daily">日常</option>
-            </select>
-          </label>
-          <label class="field field-priority" for="task-priority">
-            <span>优先级</span>
-            <select id="task-priority" name="priority">
-              <option value="low">低</option>
-              <option value="medium" selected>中</option>
-              <option value="high">高</option>
-            </select>
-          </label>
-          <label class="field field-due-date" for="task-due-date">
-            <span>截止日期（可选）</span>
-            <input id="task-due-date" name="dueDate" type="date">
-          </label>
-          <button class="add-button" type="submit">添加任务</button>
-          <p id="form-message" class="form-message" aria-live="polite"></p>
-        </form>
-
-        <section class="stats-grid" aria-label="任务统计">
-          <div class="stat-card"><span>总任务</span><strong id="stat-total">0</strong></div>
-          <div class="stat-card"><span>未完成</span><strong id="stat-active">0</strong></div>
-          <div class="stat-card"><span>已完成</span><strong id="stat-completed">0</strong></div>
-          <div class="stat-card"><span>完成率</span><strong id="stat-rate">0%</strong></div>
-        </section>
-
-        <div class="task-toolbar">
-          <div class="toolbar-heading">
-            <h2>任务列表</h2>
-            <label class="field search-field" for="task-search">
-              <span>搜索任务</span>
-              <input id="task-search" type="search" placeholder="输入标题关键词" autocomplete="off">
-            </label>
-          </div>
-          <nav class="filter-list" aria-label="任务筛选">
-            <button type="button" data-filter="all" aria-pressed="true">全部</button>
-            <button type="button" data-filter="active" aria-pressed="false">未完成</button>
-            <button type="button" data-filter="completed" aria-pressed="false">已完成</button>
-            <button type="button" data-filter="study" aria-pressed="false">学习</button>
-            <button type="button" data-filter="daily" aria-pressed="false">日常</button>
-          </nav>
+          <button class="header-button customize-button" type="button" disabled title="自定义面板将在后续步骤开放">
+            <svg class="button-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            自定义（即将开放）
+          </button>
         </div>
+      </header>
 
-        <ul id="task-list" class="task-list" aria-live="polite"></ul>
+      <p id="app-message" class="app-message" aria-live="polite"></p>
+      <section id="dashboard-grid" class="dashboard-grid" aria-label="工作台组件"></section>
 
-        <footer class="app-footer">
-          <span class="privacy-dot" aria-hidden="true"></span>
-          任务只保存在当前浏览器中
-        </footer>
-      </section>
+      <footer class="workbench-footer">
+        <span class="privacy-dot" aria-hidden="true"></span>
+        工作台内容只保存在当前浏览器中
+      </footer>
     </main>
     <script type="module" src="./src/app.js"></script>
   </body>
