@@ -1,7 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  DASHBOARD_ACCENTS,
+  DASHBOARD_SIZES,
   DASHBOARD_STORAGE_KEY,
+  DASHBOARD_TITLE_MAX_LENGTH,
   DashboardStore
 } from '../src/dashboard-store.js';
 
@@ -29,6 +32,12 @@ test('starts with the default workbench title, accent, and four widgets', () => 
       { id: 'links', visible: true, size: 'large' }
     ]
   });
+});
+
+test('exposes the supported customization choices', () => {
+  assert.deepEqual(DASHBOARD_ACCENTS, ['violet', 'blue', 'green', 'orange']);
+  assert.deepEqual(DASHBOARD_SIZES, ['small', 'medium', 'large']);
+  assert.equal(DASHBOARD_TITLE_MAX_LENGTH, 40);
 });
 
 test('persists title, accent, visibility, and widget size', () => {
@@ -59,6 +68,16 @@ test('moves widgets without crossing the first or last position', () => {
     'notes',
     'links'
   ]);
+});
+
+test('allows every widget to be hidden and persists the empty layout', () => {
+  const storage = createMemoryStorage();
+  const store = new DashboardStore(storage);
+
+  store.getConfig().widgets.forEach(({ id }) => store.setWidgetVisibility(id, false));
+
+  const restored = new DashboardStore(storage).getConfig();
+  assert.equal(restored.widgets.every(({ visible }) => !visible), true);
 });
 
 test('reset restores layout settings without deleting widget content', () => {

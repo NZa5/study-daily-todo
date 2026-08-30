@@ -33,23 +33,88 @@
             </svg>
             <span class="theme-label">深色模式</span>
           </button>
-          <button class="header-button customize-button" type="button" disabled title="自定义面板将在后续步骤开放">
+          <button id="customize-open" class="header-button customize-button" type="button">
             <svg class="button-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
             </svg>
-            自定义（即将开放）
+            自定义工作台
           </button>
         </div>
       </header>
 
       <p id="app-message" class="app-message" aria-live="polite"></p>
-      <section id="dashboard-grid" class="dashboard-grid" aria-label="工作台组件"></section>
+      <section id="dashboard-grid" class="dashboard-grid" aria-label="工作台组件">
+        <div id="dashboard-empty" class="dashboard-empty" hidden>
+          <div class="dashboard-empty-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M5 12h14M12 5v14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h2>工作台暂时为空</h2>
+          <p>打开自定义面板，重新显示需要的组件。</p>
+          <button id="empty-customize-open" class="secondary-button" type="button">添加组件</button>
+        </div>
+      </section>
 
       <footer class="workbench-footer">
         <span class="privacy-dot" aria-hidden="true"></span>
         工作台内容只保存在当前浏览器中
       </footer>
     </main>
+
+    <dialog id="customize-dialog" class="customize-dialog" aria-labelledby="customize-title">
+      <div class="customize-panel">
+        <header class="customize-header">
+          <div>
+            <p class="eyebrow">MAKE IT YOURS</p>
+            <h2 id="customize-title">自定义工作台</h2>
+            <p>调整名称、颜色和组件布局，修改会保存在当前浏览器。</p>
+          </div>
+          <button id="customize-close" class="icon-button" type="button" aria-label="关闭自定义面板">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </header>
+
+        <div class="customize-scroll">
+          <section class="customize-section" aria-labelledby="title-setting-heading">
+            <h3 id="title-setting-heading">工作台名称</h3>
+            <form id="dashboard-title-form" class="dashboard-title-form" novalidate>
+              <label class="field">
+                <span class="visually-hidden">工作台名称</span>
+                <input id="dashboard-title-input" name="title" type="text" maxlength="40" autocomplete="off">
+              </label>
+              <button class="secondary-button" type="submit">保存名称</button>
+            </form>
+          </section>
+
+          <section class="customize-section" aria-labelledby="accent-setting-heading">
+            <h3 id="accent-setting-heading">主题色</h3>
+            <div id="accent-options" class="accent-options" role="group" aria-label="选择主题色"></div>
+          </section>
+
+          <section class="customize-section" aria-labelledby="widget-setting-heading">
+            <div class="customize-section-heading">
+              <h3 id="widget-setting-heading">组件布局</h3>
+              <span>显示、尺寸与顺序</span>
+            </div>
+            <div id="widget-settings" class="widget-settings"></div>
+          </section>
+
+          <section class="customize-section reset-section" aria-labelledby="reset-setting-heading">
+            <h3 id="reset-setting-heading">恢复默认布局</h3>
+            <p>恢复默认名称、主题色、组件顺序和尺寸，不会删除组件内容。</p>
+            <button id="dashboard-reset" class="danger-button" type="button">恢复默认布局</button>
+          </section>
+        </div>
+
+        <footer class="customize-footer">
+          <p id="customize-message" aria-live="polite"></p>
+          <button id="customize-done" class="add-button" type="button">完成</button>
+        </footer>
+      </div>
+    </dialog>
     <script type="module" src="./src/app.js"></script>
   </body>
 </html>

@@ -1,9 +1,11 @@
 export const DASHBOARD_STORAGE_KEY = 'personal-workbench.dashboard';
+export const DASHBOARD_TITLE_MAX_LENGTH = 40;
+export const DASHBOARD_ACCENTS = Object.freeze(['violet', 'blue', 'green', 'orange']);
+export const DASHBOARD_SIZES = Object.freeze(['small', 'medium', 'large']);
 
 const CONFIG_VERSION = 1;
-const TITLE_MAX_LENGTH = 40;
-const ACCENTS = new Set(['violet', 'blue', 'green', 'orange']);
-const SIZES = new Set(['small', 'medium', 'large']);
+const ACCENTS = new Set(DASHBOARD_ACCENTS);
+const SIZES = new Set(DASHBOARD_SIZES);
 const DEFAULT_WIDGETS = [
   { id: 'todo', visible: true, size: 'large' },
   { id: 'notes', visible: true, size: 'medium' },
@@ -35,7 +37,7 @@ function normalizeConfig(savedConfig) {
 
   const defaultConfig = createDefaultConfig();
   const savedTitle = typeof savedConfig.title === 'string' ? savedConfig.title.trim() : '';
-  const title = savedTitle && savedTitle.length <= TITLE_MAX_LENGTH
+  const title = savedTitle && savedTitle.length <= DASHBOARD_TITLE_MAX_LENGTH
     ? savedTitle
     : defaultConfig.title;
   const accent = ACCENTS.has(savedConfig.accent)
@@ -89,8 +91,8 @@ export class DashboardStore {
       throw new Error('工作台名称不能为空');
     }
 
-    if (normalizedTitle.length > TITLE_MAX_LENGTH) {
-      throw new Error(`工作台名称不能超过 ${TITLE_MAX_LENGTH} 个字符`);
+    if (normalizedTitle.length > DASHBOARD_TITLE_MAX_LENGTH) {
+      throw new Error(`工作台名称不能超过 ${DASHBOARD_TITLE_MAX_LENGTH} 个字符`);
     }
 
     this.#replaceConfig({ ...this.config, title: normalizedTitle });
