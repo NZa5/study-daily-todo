@@ -6,7 +6,7 @@
 
 **简体中文** · [English](./README.md)
 
-[在线演示](https://nza5.github.io/study-daily-todo/) · [开发记录](./docs/项目记录.md) · [验收清单](./tests/manual-browser-checklist.md)
+[在线演示](https://nza5.github.io/my-workbench/) · [开发记录](./docs/项目记录.md) · [验收清单](./tests/manual-browser-checklist.md)
 
 ![JavaScript ES Modules](https://img.shields.io/badge/JavaScript-ES%20Modules-F7DF1E?logo=javascript&logoColor=000)
 ![Tests](https://img.shields.io/badge/tests-52%20passing-2da44e)
@@ -55,7 +55,7 @@
 
 ### 在线使用
 
-访问 GitHub Pages：[https://nza5.github.io/study-daily-todo/](https://nza5.github.io/study-daily-todo/)
+访问 GitHub Pages：[https://nza5.github.io/my-workbench/](https://nza5.github.io/my-workbench/)
 
 页面不需要账号。第一次打开时四个组件都使用默认布局，之后的设置和内容会保存在当前浏览器中。
 
@@ -64,8 +64,8 @@
 查看网页只需要浏览器；运行自动测试需要 Node.js 20 或更高版本。
 
 ```powershell
-git clone https://github.com/NZa5/study-daily-todo.git
-Set-Location study-daily-todo
+git clone https://github.com/NZa5/my-workbench.git
+Set-Location my-workbench
 python -m http.server 4173 --bind 127.0.0.1
 ```
 

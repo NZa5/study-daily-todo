@@ -6,7 +6,7 @@ Keep tasks, notes, a focus timer, and useful links together—and shape the work
 
 [简体中文](./README_ZH.md) · **English**
 
-[Live Demo](https://nza5.github.io/study-daily-todo/) · [Development Notes](./docs/项目记录.md) · [Release Checklist](./tests/manual-browser-checklist.md)
+[Live Demo](https://nza5.github.io/my-workbench/) · [Development Notes](./docs/项目记录.md) · [Release Checklist](./tests/manual-browser-checklist.md)
 
 ![JavaScript ES Modules](https://img.shields.io/badge/JavaScript-ES%20Modules-F7DF1E?logo=javascript&logoColor=000)
 ![Tests](https://img.shields.io/badge/tests-52%20passing-2da44e)
@@ -55,7 +55,7 @@ Workspace customization includes:
 
 ### Use the live site
 
-Open the GitHub Pages deployment: [https://nza5.github.io/study-daily-todo/](https://nza5.github.io/study-daily-todo/)
+Open the GitHub Pages deployment: [https://nza5.github.io/my-workbench/](https://nza5.github.io/my-workbench/)
 
 No account is required. The four widgets start with a default layout, and later changes are saved in the current browser.
 
@@ -64,8 +64,8 @@ No account is required. The four widgets start with a default layout, and later 
 A browser is enough to use the app. Node.js 20 or newer is required only for the automated tests.
 
 ```powershell
-git clone https://github.com/NZa5/study-daily-todo.git
-Set-Location study-daily-todo
+git clone https://github.com/NZa5/my-workbench.git
+Set-Location my-workbench
 python -m http.server 4173 --bind 127.0.0.1
 ```
 

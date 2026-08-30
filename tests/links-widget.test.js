@@ -29,13 +29,13 @@ test('adds a trimmed link and persists its metadata', () => {
 
   const link = store.addLink({
     name: '  GitHub 项目  ',
-    url: '  https://github.com/NZa5/study-daily-todo  '
+    url: '  https://github.com/NZa5/my-workbench  '
   });
 
   assert.deepEqual(link, {
     id: 'link-1',
     name: 'GitHub 项目',
-    url: 'https://github.com/NZa5/study-daily-todo',
+    url: 'https://github.com/NZa5/my-workbench',
     createdAt: '2026-08-29T12:00:00.000Z'
   });
   assert.deepEqual(JSON.parse(storage.read(LINKS_STORAGE_KEY)), {
