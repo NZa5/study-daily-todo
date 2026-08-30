@@ -3,9 +3,15 @@ import {
   DASHBOARD_SIZES,
   DashboardStore
 } from './dashboard-store.js';
+import {
+  createBackup,
+  parseBackup,
+  readThemePreference,
+  restoreBackup,
+  saveThemePreference
+} from './backup-service.js';
 import { getWidgetDefinition } from './widget-registry.js';
 
-const THEME_STORAGE_KEY = 'study-daily-todo.theme';
 const ACCENT_LABELS = Object.freeze({
   violet: '紫罗兰',
   blue: '海蓝',
@@ -36,15 +42,14 @@ const titleInput = document.querySelector('#dashboard-title-input');
 const accentOptions = document.querySelector('#accent-options');
 const widgetSettings = document.querySelector('#widget-settings');
 const dashboardReset = document.querySelector('#dashboard-reset');
+const backupExport = document.querySelector('#backup-export');
+const backupImport = document.querySelector('#backup-import');
+const backupFileInput = document.querySelector('#backup-file-input');
 const customizeMessage = document.querySelector('#customize-message');
 let lastCustomizeTrigger = customizeOpen;
 
 function readTheme() {
-  try {
-    return window.localStorage.getItem(THEME_STORAGE_KEY) === 'dark' ? 'dark' : 'light';
-  } catch {
-    return 'light';
-  }
+  return readThemePreference(window.localStorage);
 }
 
 function applyTheme(theme) {
@@ -284,15 +289,67 @@ function openCustomization(event) {
   });
 }
 
+function downloadBackup() {
+  try {
+    dashboardGrid.querySelectorAll('[data-widget-id]').forEach((widget) => {
+      widget.flushPendingChanges?.();
+    });
+    const backup = createBackup(window.localStorage);
+    const content = JSON.stringify(backup, null, 2);
+    const blobUrl = URL.createObjectURL(new Blob([content], { type: 'application/json' }));
+    const downloadLink = document.createElement('a');
+    downloadLink.href = blobUrl;
+    downloadLink.download = `personal-workbench-backup-${backup.exportedAt.slice(0, 10)}.json`;
+    downloadLink.hidden = true;
+    document.body.append(downloadLink);
+    downloadLink.click();
+    downloadLink.remove();
+    window.setTimeout(() => URL.revokeObjectURL(blobUrl), 0);
+    showCustomizeMessage('备份文件已导出，请妥善保存。', 'success');
+  } catch (error) {
+    showCustomizeMessage(error.message, 'error');
+  }
+}
+
+async function importSelectedBackup() {
+  const file = backupFileInput.files?.[0];
+  if (!file) {
+    return;
+  }
+
+  try {
+    if (file.size > 5 * 1024 * 1024) {
+      throw new Error('备份文件不能超过 5 MB');
+    }
+
+    const backup = parseBackup(await file.text());
+    const confirmed = window.confirm(
+      `确定导入“${file.name}”吗？这会覆盖当前工作台的布局、任务、便签、链接和计时器设置。`
+    );
+    if (!confirmed) {
+      showCustomizeMessage('已取消导入，当前数据没有变化。');
+      return;
+    }
+
+    restoreBackup(window.localStorage, backup);
+    showCustomizeMessage('导入成功，正在重新加载工作台。', 'success');
+    window.setTimeout(() => window.location.reload(), 250);
+  } catch (error) {
+    showCustomizeMessage(error.message, 'error');
+  } finally {
+    backupFileInput.value = '';
+  }
+}
+
 themeToggle.addEventListener('click', () => {
   const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
   applyTheme(nextTheme);
 
   try {
-    window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+    saveThemePreference(window.localStorage, nextTheme);
     appMessage.textContent = '';
-  } catch {
-    appMessage.textContent = '主题已切换，但浏览器没有保存偏好。';
+  } catch (error) {
+    appMessage.textContent = error.message;
   }
 });
 
@@ -325,6 +382,10 @@ dashboardReset.addEventListener('click', () => {
     { syncTitle: true }
   );
 });
+
+backupExport.addEventListener('click', downloadBackup);
+backupImport.addEventListener('click', () => backupFileInput.click());
+backupFileInput.addEventListener('change', importSelectedBackup);
 
 applyTheme(readTheme());
 renderDashboard();

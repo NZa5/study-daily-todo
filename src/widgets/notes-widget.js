@@ -96,7 +96,7 @@ export function createNotesWidget({
     clearButton.disabled = text.length === 0;
   }
 
-  function saveCurrentText() {
+  function saveCurrentText({ throwOnError = false } = {}) {
     saveTimer = null;
 
     try {
@@ -106,6 +106,9 @@ export function createNotesWidget({
     } catch (error) {
       status.textContent = error.message;
       status.dataset.state = 'error';
+      if (throwOnError) {
+        throw error;
+      }
     }
   }
 
@@ -121,6 +124,22 @@ export function createNotesWidget({
 
     saveTimer = schedule(saveCurrentText, 400);
   });
+
+  textarea.addEventListener('blur', () => {
+    if (saveTimer !== null) {
+      cancelSchedule(saveTimer);
+      saveCurrentText();
+    }
+  });
+
+  widget.flushPendingChanges = () => {
+    if (saveTimer === null) {
+      return;
+    }
+
+    cancelSchedule(saveTimer);
+    saveCurrentText({ throwOnError: true });
+  };
 
   clearButton.addEventListener('click', () => {
     if (textarea.value && !confirmAction('确定清空便签吗？')) {

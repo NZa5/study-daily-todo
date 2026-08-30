@@ -102,6 +102,26 @@
             <div id="widget-settings" class="widget-settings"></div>
           </section>
 
+          <section class="customize-section backup-section" aria-labelledby="backup-setting-heading">
+            <h3 id="backup-setting-heading">数据备份</h3>
+            <p>导出 JSON 文件可用于手动备份或换设备。导入会覆盖当前工作台数据。</p>
+            <div class="backup-actions">
+              <button id="backup-export" class="secondary-button" type="button">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 4v10m0 0 4-4m-4 4-4-4M5 15v4h14v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                导出备份
+              </button>
+              <button id="backup-import" class="secondary-button" type="button">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 16V6m0 0-4 4m4-4 4 4M5 15v4h14v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                导入备份
+              </button>
+              <input id="backup-file-input" type="file" accept="application/json,.json" hidden>
+            </div>
+          </section>
+
           <section class="customize-section reset-section" aria-labelledby="reset-setting-heading">
             <h3 id="reset-setting-heading">恢复默认布局</h3>
             <p>恢复默认名称、主题色、组件顺序和尺寸，不会删除组件内容。</p>
