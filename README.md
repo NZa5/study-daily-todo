@@ -1,112 +1,146 @@
-# 我的工作台
+<div align="center">
 
-一个使用原生网页技术制作的可自定义个人工作台。它从最初的学习与日常待办清单逐步演进而来，现在把任务、便签、专注计时器和常用链接集中在同一个页面中。
+# My Workbench
 
-项目不需要注册账号，也没有后端服务器。打开网页即可使用，数据默认保存在当前浏览器中。
+Keep tasks, notes, a focus timer, and useful links together—and shape the workspace around your day.
 
-![桌面端预览](./docs/screenshots/desktop.png)
+[简体中文](./README_ZH.md) · **English**
 
-<img src="./docs/screenshots/mobile.png" width="320" alt="手机端预览">
+[Live Demo](https://nza5.github.io/study-daily-todo/) · [Development Notes](./docs/项目记录.md) · [Release Checklist](./tests/manual-browser-checklist.md)
 
-## 功能
+![JavaScript ES Modules](https://img.shields.io/badge/JavaScript-ES%20Modules-F7DF1E?logo=javascript&logoColor=000)
+![Tests](https://img.shields.io/badge/tests-52%20passing-2da44e)
+![Runtime dependencies](https://img.shields.io/badge/runtime%20dependencies-0-0969da)
+![GitHub Pages](https://img.shields.io/badge/deploy-GitHub%20Pages-222?logo=github)
 
-### 四个内置组件
+</div>
 
-- **待办清单**：记录学习或日常任务，支持优先级、截止日期、搜索、组合筛选、完成率统计和逾期提示。
-- **随手便签**：自动保存临时想法，并显示当前字数。
-- **专注计时器**：提供 25 分钟专注、5 分钟休息和 1～180 分钟自定义时长，暂停或刷新后仍能恢复。
-- **快捷链接**：保存、编辑和删除常用的 HTTP(S) 网页地址。
+![My Workbench desktop preview](./docs/screenshots/desktop.png)
 
-### 个性化工作台
+## Overview
 
-- 修改工作台名称。
-- 在紫罗兰、海蓝、青绿和暖橙四种主题色之间切换。
-- 切换浅色或深色主题。
-- 显示或隐藏任意组件。
-- 调整组件顺序和小、中、大三档尺寸。
-- 一键恢复默认布局，不删除组件中的内容。
+My Workbench is a local-first personal dashboard built with HTML, CSS, and vanilla JavaScript. It requires no account or app installation: open the page to manage tasks, capture notes, run a focus timer, and keep frequently used links close at hand.
 
-### 数据备份与恢复
+The project started as a learning and daily todo list. It evolved through three stages into a configuration-driven dashboard with four built-in widgets. Its intentionally static architecture makes it easy to deploy on GitHub Pages while providing practical experience with frontend fundamentals, state management, data migration, and testing.
 
-- 把布局、主题、任务、便签、链接和计时器时长导出为 JSON 文件。
-- 导入前完整校验备份内容，格式不正确时不会修改现有数据。
-- 导入需要再次确认；写入中途失败时会恢复导入前的数据。
-- 运行中的计时器只备份所选时长，不备份一次临时倒计时。
+## Features
 
-## 数据说明
+| Widget | What it does |
+| --- | --- |
+| Todo list | Track study and daily tasks, set priorities and due dates, combine search with filters, and view completion and overdue states. |
+| Quick notes | Autosave short notes, display save status and character count, and confirm before clearing content. |
+| Focus timer | Use 25-minute focus, 5-minute break, or custom 1–180 minute sessions with pause, resume, and refresh recovery. |
+| Quick links | Add, edit, and delete HTTP(S) links, then open them safely in a new tab. |
 
-所有数据都保存在当前浏览器的 `localStorage` 中，因此：
+Workspace customization includes:
 
-- 刷新页面或关闭浏览器后，数据通常仍会保留。
-- 手机和电脑的数据**不会自动同步**。
-- 清除浏览器的网站数据后，本地内容也会被删除。
-- 可以先在一台设备导出 JSON，再在另一台设备导入，手动转移数据。
-- 导入会覆盖当前工作台数据，操作前建议先导出一份备份。
+- A custom workspace title.
+- Violet, blue, green, and orange accent presets.
+- Light and dark themes.
+- Widget visibility and ordering controls.
+- Small, medium, and large widget sizes.
+- A default-layout reset that preserves widget content.
+- Full JSON backup export and validated, confirmed restore.
+- Responsive layouts for desktop, tablet, and mobile browsers.
 
-备份文件不包含账号、密码或服务器密钥，因为本项目没有账号系统和后端服务。
+<details>
+<summary><strong>View the mobile preview</strong></summary>
 
-## 本地运行
+<br>
+<img src="./docs/screenshots/mobile.png" width="390" alt="My Workbench mobile preview">
 
-查看网页只需要浏览器；运行自动测试需要 Node.js 20 或更高版本。
+</details>
 
-1. 下载项目后，在项目文件夹中启动本地网页服务：
+## Quick Start
 
-   ```powershell
-   python -m http.server 4173 --bind 127.0.0.1
-   ```
+### Use the live site
 
-2. 在浏览器打开 `http://127.0.0.1:4173/`。
+Open the GitHub Pages deployment: [https://nza5.github.io/study-daily-todo/](https://nza5.github.io/study-daily-todo/)
 
-3. 运行自动测试：
+No account is required. The four widgets start with a default layout, and later changes are saved in the current browser.
 
-   ```powershell
-   npm test
-   ```
+### Run locally
 
-项目没有第三方运行依赖，因此不需要先执行 `npm install`。
+A browser is enough to use the app. Node.js 20 or newer is required only for the automated tests.
 
-## 技术栈
-
-- HTML5
-- CSS3（响应式网格、CSS 变量、浅色与深色主题）
-- 原生 JavaScript ES Modules
-- 浏览器 `localStorage`
-- Node.js 内置测试运行器
-- GitHub Pages
-
-## 项目结构
-
-```text
-index.html                    页面结构和自定义面板
-style.css                     页面样式与响应式布局
-src/app.js                    应用启动、主题和导入导出交互
-src/dashboard-store.js        工作台布局配置与旧配置修复
-src/widget-registry.js        四个可信内置组件的注册表
-src/backup-service.js         备份生成、校验、导入和失败回滚
-src/task-store.js             任务数据、筛选和统计逻辑
-src/widgets/                  四个组件的界面与数据逻辑
-tests/                        52 项自动测试与浏览器验收清单
-docs/screenshots/             桌面端与手机端预览图
-docs/项目记录.md               开发过程和面试讲解记录
+```powershell
+git clone https://github.com/NZa5/study-daily-todo.git
+Set-Location study-daily-todo
+python -m http.server 4173 --bind 127.0.0.1
 ```
 
-## 设计取舍
+Then open [http://127.0.0.1:4173/](http://127.0.0.1:4173/).
 
-- 使用配置驱动的内置组件系统，但不执行第三方组件或用户代码，降低安全和维护风险。
-- 组件尺寸使用受限的三档枚举，而不是任意像素，保证响应式布局稳定。
-- 计时器运行时保存目标结束时间，减少浏览器后台节流造成的时间偏差。
-- 导入时先校验全部内容，再整体写入；写入失败则回滚，避免只恢复了一部分数据。
-- 保持纯静态架构，适合 GitHub Pages，也让第一个项目的范围保持清晰。
+Run the test suite:
 
-## 当前限制
+```powershell
+npm test
+```
 
-- 没有账号、云端数据库和跨设备自动同步。
-- 不支持第三方插件、拖拽自由布局和多人协作。
-- 计时结束后不会发送系统通知或播放提示音。
-- 真实手机上的最终点击体验需要在新版发布到 GitHub Pages 后再次确认。
+The project has no third-party runtime dependencies, so `npm install` is not required.
 
-## 发布到 GitHub Pages
+## Data, Privacy, and Backups
 
-发布后在线演示：[打开“我的工作台”](https://nza5.github.io/study-daily-todo/)
+All content is stored in the current browser's `localStorage`. There is no account system, backend service, or remote database.
 
-本项目通过 GitHub Pages 从 `main` 分支的 `/(root)` 文件夹发布。开发过程、技术难点和面试讲解方式记录在 [`docs/项目记录.md`](./docs/项目记录.md)。
+- Data normally survives page refreshes and browser restarts.
+- Phone and desktop data **do not sync automatically**.
+- Clearing site data also removes local workspace content.
+- A JSON export can be moved to another device and imported manually.
+- Import replaces the current workspace, so exporting a backup first is recommended.
+- Backup files contain no account credentials, passwords, or server secrets.
+
+Before importing, the app validates the format, version, and every supported field. It writes data only after confirmation and attempts to roll back all changes if any write fails. A running timer exports only its selected duration, not a temporary countdown state.
+
+## Technical Design
+
+- **Vanilla ES Modules** separate dashboard configuration, widget registration, backup logic, and the four widget implementations.
+- **Configuration-driven rendering** stores widget order, visibility, and constrained sizes in one array.
+- **Versioned local data** repairs malformed configuration and migrates legacy task and theme data.
+- **Target-time timer state** recalculates remaining time after refresh and limits drift caused by background throttling.
+- **Atomic-import approach** validates everything first, writes the full dataset second, and rolls back on failure.
+- **Responsive twelve-column grid** supports combined desktop layouts, fewer tablet columns, and a single mobile column at 390px.
+
+```text
+index.html                    Workbench shell and customization panel
+style.css                     Themes, widget cards, and responsive layout
+src/app.js                    App startup, theme, and backup interactions
+src/dashboard-store.js        Dashboard configuration and migration
+src/widget-registry.js        Registry for the four trusted built-in widgets
+src/backup-service.js         Backup creation, validation, restore, and rollback
+src/task-store.js             Task data, filters, search, and statistics
+src/widgets/                  UI and data logic for all four widgets
+tests/                        Automated tests and browser release checklist
+docs/                         Designs, implementation plans, notes, and screenshots
+```
+
+## Testing and Validation
+
+The project currently has **52 automated tests** covering:
+
+- Default dashboard configuration, persistence, movement, visibility, reset, and malformed-data repair.
+- Happy paths and error boundaries for todos, notes, the timer, and quick links.
+- Legacy task and theme migrations.
+- Timer start, pause, resume, refresh recovery, and completion calculations.
+- Backup shape, unsafe-data rejection, validation-before-write, and rollback on failure.
+
+Pre-release validation also exercised all four widgets, customization controls, keyboard focus, backup download and restore, and 1280px, 768px, and 390px viewports in a real browser. See the [browser release checklist](./tests/manual-browser-checklist.md) for the recorded results.
+
+## Project Evolution
+
+1. **Stage 1: Minimum viable todo app** — add, complete, delete, filter, and persist tasks.
+2. **Stage 2: Practical todo enhancements** — priorities, due dates, search, statistics, overdue labels, and dark mode.
+3. **Stage 3: Personal workbench refactor** — configuration model, widget registry, notes, links, timer, customization, and backup/restore.
+
+Each feature group was committed separately, making the history easier to review, debug, and explain in an interview. Detailed engineering decisions and interview talking points are available in the [development notes](./docs/项目记录.md) (Chinese).
+
+## Current Limitations
+
+- No accounts, cloud database, or automatic cross-device sync.
+- No third-party plugins, free-form drag-and-drop layout, or collaboration.
+- No system notification or sound when a timer completes.
+- The widget system runs trusted built-in modules only; it does not execute user code.
+
+## License
+
+This repository does not currently include an open-source license. Until one is added, all rights are reserved by default: the code may be viewed and studied, but permission to copy, modify, or redistribute it should not be assumed.
